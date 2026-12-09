@@ -193,3 +193,13 @@
 .tag-filtro .tag-btn { min-height: 34px; padding: 4px 10px; font-size: .85rem; }
 .tag-etichette { display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0; }
 .tag-mini { font-size: .75rem; padding: 1px 8px; border-radius: 999px; background: var(--sfondo); border: 1px solid var(--bordo); white-space: nowrap; }
+
+/* 🔎 Cerca un alunno (Home e Classi) */
+.cerca-alunno { margin: 8px 0 12px; }
+.cerca-alunno-campo { width: 100%; box-sizing: border-box; min-height: 44px; font-size: 1rem; }
+.cerca-alunno-risultati { margin-top: 4px; }
+.cerca-alunno-risultati:empty { display: none; }
+.cerca-alunno-voce { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; min-height: 44px;
+  background: var(--carta); border: 1px solid var(--bordo); border-radius: 10px; font: inherit; color: inherit; text-align: left; cursor: pointer; margin-bottom: 4px; }
+.cerca-alunno-voce:hover, .cerca-alunno-voce:focus-visible { border-color: var(--info); }
+.etichetta-classe { font-weight: 700; font-size: .85rem; padding: 2px 10px; border-radius: 999px; background: var(--sfondo); border: 1px solid var(--bordo); white-space: nowrap; }

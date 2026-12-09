@@ -5,7 +5,7 @@
  *          si rinomina o si cancella la classe;
  *          📏 Tabelle dei voti della classe (dal libro, per fascia).
  * Dipende da: App.U, App.Config (limiti, sessi), App.Classi, App.Stato, App.Avvisi,
- *             App.UI.FinestraImporta, App.UI.FinestraAlunni, App.UI.SchedaAlunno, App.UI.FinestraOsservazioni, App.Libri, App.UI (vai, titoloPagina, vuoto)
+ *             App.UI.FinestraImporta, App.UI.FinestraAlunni, App.UI.SchedaAlunno, App.UI.cercaAlunno, App.UI.FinestraOsservazioni, App.Libri, App.UI (vai, titoloPagina, vuoto)
  * Usato da: ui/pagina.js
  */
 (function (App) {
@@ -94,6 +94,7 @@
       cont.appendChild(App.UI.titoloPagina('🏫 Classi e alunni'));
       cont.appendChild(el('div', { class: 'riga-aggiungi' }, campo,
         el('button', { type: 'button', class: 'btn btn-ok', text: '➕ Crea classe', onclick: function () { crea(campo); } })));
+      if (classi.length) cont.appendChild(App.UI.cercaAlunno());          // 🔎 in tutte le classi (v7.30)
       if (!classi.length) {
         cont.appendChild(App.UI.vuoto('🏫', 'Nessuna classe', 'Scrivi il nome (es. 1G) e tocca "➕ Crea classe": poi potrai caricare i nomi degli alunni.'));
         return;

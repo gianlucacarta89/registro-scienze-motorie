@@ -1,4 +1,4 @@
-REGISTRO S.MOT (Registro Scienze Motorie) — v7.29
+REGISTRO S.MOT (Registro Scienze Motorie) — v7.30
 ================================================
 
 PUBBLICAZIONE SU GITHUB PAGES (una volta sola, dal computer)
@@ -44,6 +44,8 @@ COSA FA — il menu (in alto sul computer, in basso sul telefono)
   classi con i numeri principali. Tocca una tessera per entrare.
 - 🌙/☀️ (in alto a destra): tema scuro o chiaro (sfondo bianco, predefinito); resta su quel
   dispositivo.
+- 🔎 Cerca un alunno (in 🏠 Home e 🏫 Classi): scrivi nome o cognome, anche solo una parte;
+  cerca in tutte le classi e con un tocco apre la scheda dell'alunno.
 - 🏫 Classi: crea le classi (es. 1G, 5N) e vedi gli alunni di ognuna.
   "🗒️ Osservazioni": 👍/👎 della lezione per tutta la classe in una volta (anche da ⛹️ Attività).
   Tocca il nome di un alunno: 👤 scheda con le osservazioni (conto 👍/👎 per quadrimestre,

@@ -3,7 +3,7 @@
  *          (classi e alunni, test in uso, sessione, attività valutate, giustificazioni del mese, PDF, stato del backup), una scheda per ogni classe con i numeri principali e i
  *          collegamenti rapidi a Sessioni e Giustificazioni.
  * Dipende da: App.U, App.Stato, App.Config, App.Classi, App.ElencoTest, App.Giust, App.Calendario,
- *             App.Voti, App.Attivita, App.Segnapunti, App.UI (vai, vuoto, titoloPagina)
+ *             App.Voti, App.Attivita, App.Segnapunti, App.UI (vai, vuoto, titoloPagina, cercaAlunno)
  * Usato da: ui/pagina.js
  */
 (function (App) {
@@ -59,6 +59,7 @@
       cont.appendChild(el('div', { class: 'home-saluto' },
         el('h2', { text: saluto + ', Prof.!' }),       // senza nome: l'app si condivide con i colleghi
         el('p', { text: App.U.dataIT(oggi) + ' · anno scolastico ' + App.Calendario.etichetta(anno) })));
+      if (classi.length) cont.appendChild(App.UI.cercaAlunno());          // 🔎 in tutte le classi (v7.30)
 
       // Tessere quadrate colorate: una per sezione, con i numeri dal vivo
       var voci = [
