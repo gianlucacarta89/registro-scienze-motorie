@@ -7,7 +7,7 @@
  */
 'use strict';
 
-var VERSIONE = 'registro-sm-v7.32';
+var VERSIONE = 'registro-sm-v7.33';
 
 var FILE = [
   './',
@@ -109,6 +109,7 @@ var FILE = [
   'js/ui/finestra-importa.js',
   'js/ui/grafici.js',
   'js/ui/profilo-alunno.js',
+  'js/ui/profilo-attivita.js',
   'js/ui/scheda-alunno.js',
   'js/ui/cerca-alunno.js',
   'js/ui/statistiche.js',

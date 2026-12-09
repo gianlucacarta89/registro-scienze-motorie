@@ -128,8 +128,9 @@ Ogni pagina è `App.UI.Pagine[id].disegna(cont)`; la pagina aperta è `preferenz
 | `finestra-voti.js` | `App.UI.FinestraVoti` | 📏 Tabella dei voti: una riga per voto, soglia ♂ e ♀, ➕ riga, controllo dell'ordine; 📖 Riempi dal libro (test compatibili, il più simile per primo, fascia della classe; al salvataggio anche la scheda) |
 | `finestra-copia-test.js` | `App.UI.FinestraCopiaTest` | 📋 Copia test in un'altra classe |
 | `statistiche.js` | `App.UI.Statistiche` | 📈 Statistiche (pagina Test): per test e prova, andamento, miglioramenti, media voti per test, 🏅 primi 3, 🕸️ profilo |
-| `profilo-alunno.js` | `App.UI.ProfiloAlunno` | `disegna(classe, alunno, prova)`: grafico a ragnatela (SVG) con la media dei voti per capacità, 1ª prova tratteggiata dalla 2ª in poi, voti per capacità; spiega cosa manca (capacità, tabelle, ♂/♀) |
-| `scheda-alunno.js` | `App.UI.SchedaAlunno` | 👤 Scheda dell'alunno (tocca il nome in 🏫 Classi): risultati e voti di ogni test nelle prove svolte, media voti per prova, ragnatela della prova scelta, ⛹️ attività della classe con voto e nota dell'alunno e medie per quadrimestre, ✏️ Correggi |
+| `profilo-alunno.js` | `App.UI.ProfiloAlunno` | `disegna(classe, alunno, prova)`: grafico a ragnatela (SVG) con la media dei voti per capacità, 1ª prova tratteggiata dalla 2ª in poi, voti per capacità; spiega cosa manca (capacità, tabelle, ♂/♀); `ragnatela(assi, serie, descrizione)` riusata dalle attività |
+| `profilo-attivita.js` | `App.UI.ProfiloAttivita` | `disegna(classe, alunno)`: 🕸️ ragnatela delle attività nella 👤 scheda, un asse per tag (`tagAttivita`) con la media dei voti dell'alunno; `perTag(classe, alunno)` |
+| `scheda-alunno.js` | `App.UI.SchedaAlunno` | 👤 Scheda dell'alunno (tocca il nome in 🏫 Classi): risultati e voti di ogni test nelle prove svolte, media voti per prova, ragnatela della prova scelta, ⛹️ attività della classe con voto e nota dell'alunno e medie per quadrimestre, 🕸️ attività per tag, ✏️ Correggi |
 | `cerca-alunno.js` | `App.UI.cercaAlunno` | 🔎 Cerca un alunno (Home e Classi): nome o cognome, anche parziali, senza accenti, in tutte le classi; tocco = classe attiva + 👤 scheda dell'alunno |
 | `grafici.js` | `App.UI.Grafici` | `colonne`, `barre` (grafici HTML/CSS) |
 | `pagina-giust.js` | `App.UI.Pagine.giust` | 📋 Sottoschede "Registro" e "📈 Statistiche" (classe scelta in alto) |

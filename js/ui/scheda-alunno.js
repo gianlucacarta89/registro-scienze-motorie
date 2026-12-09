@@ -2,12 +2,13 @@
  * Cosa fa: finestra "👤 Scheda dell'alunno" (si apre toccando il nome in 🏫 Classi): per ogni test
  *          della classe il risultato e il voto in ogni prova svolta, la media dei voti di ogni prova
  *          e il grafico a ragnatela per capacità della prova scelta (ui/profilo-alunno.js).
- *          ⛹️ Attività della classe con voto e nota dell'alunno e le medie per quadrimestre (v7.32).
+ *          ⛹️ Attività della classe con voto e nota dell'alunno e le medie per quadrimestre (v7.32);
+ *          sotto, 🕸️ ragnatela delle attività per tag (ui/profilo-attivita.js, v7.33).
  *          Spunte 🏐 torneo scolastico / 🏅 giochi della gioventù (ui/spunte-partecipa.js) e 🗒️ osservazioni
  *          👍/👎 con il conto per quadrimestre (ui/osservazioni-alunno.js).
  *          "✏️ Correggi" apre la finestra per correggere il nome, indicare ♂/♀ o togliere l'alunno.
  * Dipende da: App.U, App.Config (prove, sessi), App.Test, App.Voti, App.Finestra, App.Attivita,
- *             App.Osservazioni (quadrimestri), App.Calendario, App.UI.TagAttivita,
+ *             App.Osservazioni (quadrimestri), App.Calendario, App.UI.TagAttivita, App.UI.ProfiloAttivita,
  *             App.UI.ProfiloAlunno, App.UI.FinestraAlunno
  * Usato da: ui/pagina-classi.js
  */
@@ -94,6 +95,8 @@
         zona.appendChild(tabellaVoti(classe, a, prove));
         zona.appendChild(el('h4', { text: '⛹️ Attività e voti' }));
         zona.appendChild(attivita(classe, a));
+        zona.appendChild(el('h4', { text: '🕸️ Attività per tag' }));
+        zona.appendChild(App.UI.ProfiloAttivita.disegna(classe, a));
         zona.appendChild(el('h4', { text: '🕸️ Profilo per capacità' }));
         if (prove.length > 1) {
           zona.appendChild(el('div', { class: 'segmenti', role: 'tablist', 'aria-label': 'Prova del grafico' }, prove.map(function (p) {

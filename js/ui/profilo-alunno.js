@@ -4,7 +4,7 @@
  *          2ª prova in poi c'è anche la 1ª prova tratteggiata per vedere i progressi. Sotto, i voti per
  *          capacità. Se mancano capacità o tabelle dei voti spiega cosa manca.
  * Dipende da: App.U, App.Config (capacita, voti, prove), App.Profilo, App.Voti, App.UI.FinestraVotiClasse
- * Usato da: ui/scheda-alunno.js
+ * Usato da: ui/scheda-alunno.js; ui/profilo-attivita.js usa ragnatela(assi, serie, descrizione)
  */
 (function (App) {
   'use strict';
@@ -59,6 +59,8 @@
   }
 
   App.UI.ProfiloAlunno = {
+    ragnatela: ragnatela,   // usato anche da ui/profilo-attivita.js
+
     // Profilo dell'alunno a nella prova scelta (1, 2, 3) -> Node
     disegna: function (classe, a, prova) {
       var nomeProva = App.Config.prove[prova - 1].nome;
