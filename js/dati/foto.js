@@ -84,6 +84,18 @@
       })).then(function () { return n; }).catch(function () { return n; });
     },
 
+    // v7.31: le copie di una foto (copia/assegna in altre classi, archivio) ricordano da quale foto
+    // nascono (dati.fotoOrigine), così l'archivio riconosce le copie della stessa foto
+    origine: function (nuovo, da) {
+      var d = App.Stato.dati; d.fotoOrigine = d.fotoOrigine || {};
+      if (nuovo && da && nuovo !== da) d.fotoOrigine[nuovo] = da;
+    },
+    radice: function (id) {
+      var o = (App.Stato.dati && App.Stato.dati.fotoOrigine) || {}, n = 0;
+      while (o[id] && n++ < 50) id = o[id];
+      return id;
+    },
+
     // Tutti gli id delle foto delle attività
     idDelleAttivita: function (dati) {
       var l = [];

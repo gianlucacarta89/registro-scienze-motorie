@@ -148,6 +148,8 @@
         if (d.archivioAttivita.some(function (x) { return x.id === a.id || k(x.titolo) === k(a.titolo); })) return;
         d.archivioAttivita.push(App.U.copia(a)); r.archivio++;
       });
+      d.fotoOrigine = d.fotoOrigine || {};
+      Object.keys(la.fotoOrigine || {}).forEach(function (id) { if (!d.fotoOrigine[id]) d.fotoOrigine[id] = la.fotoOrigine[id]; });
       d.nomiLibri = d.nomiLibri || {};
       Object.keys(la.nomiLibri || {}).forEach(function (id) { if (!d.nomiLibri[id]) d.nomiLibri[id] = la.nomiLibri[id]; });
       // 📖 libri del docente: stesso id o stesso nome; i test che mancano si aggiungono

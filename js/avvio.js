@@ -17,7 +17,7 @@
       App.Test.riscriviTutti();
       // ⛹️ le attività delle classi che non sono ancora nell'📚 archivio ci entrano (v7.28)
       var arc = App.ArchivioAttivita.raccogli();
-      if (arc.aggiunte) { App.Stato.salva(); App.ArchivioAttivita.copiaFoto(arc.foto); }
+      if (arc.aggiunte || arc.aggiornate) { App.Stato.salva(); App.ArchivioAttivita.copiaFoto(arc.foto); }
       App.UI.disegna();
       App.Pwa.avvia(App.UI.piede);
       // App aperta anche in un'altra finestra: al ritorno in primo piano prende i dati più recenti

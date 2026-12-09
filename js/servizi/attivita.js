@@ -86,6 +86,7 @@
       var e = errore(dest, x);
       if (e) return { errore: e };
       var foto = (att.foto || []).map(function (id) { return { da: id, a: App.U.nuovoId() }; });
+      foto.forEach(function (f) { if (App.Foto) App.Foto.origine(f.a, f.da); });
       x.foto = foto.map(function (f) { return f.a; });
       return { attivita: App.Attivita.aggiungi(dest, x).attivita, foto: foto };
     },

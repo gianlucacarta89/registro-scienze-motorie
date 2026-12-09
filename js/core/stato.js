@@ -66,6 +66,7 @@
     n.ultimoBackup = d.ultimoBackup || null;
     n.libri = Array.isArray(d.libri) ? d.libri : [];
     n.archivioAttivita = Array.isArray(d.archivioAttivita) ? d.archivioAttivita : [];
+    n.fotoOrigine = d.fotoOrigine && typeof d.fotoOrigine === 'object' ? d.fotoOrigine : {};   // copia di foto -> foto d'origine (v7.31)
     n.archivioEsclusi = Array.isArray(d.archivioEsclusi) ? d.archivioEsclusi : [];   // titoli tolti dall'archivio (v7.28)   // 📚 archivio delle attività (v7.27)
     n.nomiLibri = d.nomiLibri && typeof d.nomiLibri === 'object' ? d.nomiLibri : {};   // nomi dati ai libri incorporati                 // 📖 libri del docente (v7.22)
     n.segnapunti = d.segnapunti && typeof d.segnapunti === 'object' ? d.segnapunti : null;   // 🏆 v7.19 (servizi/segnapunti.js)
