@@ -203,3 +203,9 @@
   background: var(--carta); border: 1px solid var(--bordo); border-radius: 10px; font: inherit; color: inherit; text-align: left; cursor: pointer; margin-bottom: 4px; }
 .cerca-alunno-voce:hover, .cerca-alunno-voce:focus-visible { border-color: var(--info); }
 .etichetta-classe { font-weight: 700; font-size: .85rem; padding: 2px 10px; border-radius: 999px; background: var(--sfondo); border: 1px solid var(--bordo); white-space: nowrap; }
+
+/* 👤 Scheda dell'alunno: ⛹️ attività e voti (v7.32) */
+.att-alunno .att-medie { margin: 4px 0 8px; font-size: .9rem; }
+.tabella-att-alunno td { vertical-align: top; }
+.tabella-att-alunno .tag-etichette { display: block; margin-top: 2px; }
+.tabella-att-alunno .att-nota { display: block; margin-top: 2px; white-space: normal; }

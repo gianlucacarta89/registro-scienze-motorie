@@ -129,7 +129,7 @@ Ogni pagina è `App.UI.Pagine[id].disegna(cont)`; la pagina aperta è `preferenz
 | `finestra-copia-test.js` | `App.UI.FinestraCopiaTest` | 📋 Copia test in un'altra classe |
 | `statistiche.js` | `App.UI.Statistiche` | 📈 Statistiche (pagina Test): per test e prova, andamento, miglioramenti, media voti per test, 🏅 primi 3, 🕸️ profilo |
 | `profilo-alunno.js` | `App.UI.ProfiloAlunno` | `disegna(classe, alunno, prova)`: grafico a ragnatela (SVG) con la media dei voti per capacità, 1ª prova tratteggiata dalla 2ª in poi, voti per capacità; spiega cosa manca (capacità, tabelle, ♂/♀) |
-| `scheda-alunno.js` | `App.UI.SchedaAlunno` | 👤 Scheda dell'alunno (tocca il nome in 🏫 Classi): risultati e voti di ogni test nelle prove svolte, media voti per prova, ragnatela della prova scelta, ✏️ Correggi |
+| `scheda-alunno.js` | `App.UI.SchedaAlunno` | 👤 Scheda dell'alunno (tocca il nome in 🏫 Classi): risultati e voti di ogni test nelle prove svolte, media voti per prova, ragnatela della prova scelta, ⛹️ attività della classe con voto e nota dell'alunno e medie per quadrimestre, ✏️ Correggi |
 | `cerca-alunno.js` | `App.UI.cercaAlunno` | 🔎 Cerca un alunno (Home e Classi): nome o cognome, anche parziali, senza accenti, in tutte le classi; tocco = classe attiva + 👤 scheda dell'alunno |
 | `grafici.js` | `App.UI.Grafici` | `colonne`, `barre` (grafici HTML/CSS) |
 | `pagina-giust.js` | `App.UI.Pagine.giust` | 📋 Sottoschede "Registro" e "📈 Statistiche" (classe scelta in alto) |

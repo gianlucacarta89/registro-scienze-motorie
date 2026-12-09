@@ -2,10 +2,12 @@
  * Cosa fa: finestra "👤 Scheda dell'alunno" (si apre toccando il nome in 🏫 Classi): per ogni test
  *          della classe il risultato e il voto in ogni prova svolta, la media dei voti di ogni prova
  *          e il grafico a ragnatela per capacità della prova scelta (ui/profilo-alunno.js).
+ *          ⛹️ Attività della classe con voto e nota dell'alunno e le medie per quadrimestre (v7.32).
  *          Spunte 🏐 torneo scolastico / 🏅 giochi della gioventù (ui/spunte-partecipa.js) e 🗒️ osservazioni
  *          👍/👎 con il conto per quadrimestre (ui/osservazioni-alunno.js).
  *          "✏️ Correggi" apre la finestra per correggere il nome, indicare ♂/♀ o togliere l'alunno.
- * Dipende da: App.U, App.Config (prove, sessi), App.Test, App.Voti, App.Finestra,
+ * Dipende da: App.U, App.Config (prove, sessi), App.Test, App.Voti, App.Finestra, App.Attivita,
+ *             App.Osservazioni (quadrimestri), App.Calendario, App.UI.TagAttivita,
  *             App.UI.ProfiloAlunno, App.UI.FinestraAlunno
  * Usato da: ui/pagina-classi.js
  */
@@ -45,6 +47,35 @@
       })))));
   }
 
+  // ⛹️ Attività della classe con il voto e la nota dell'alunno (v7.32), più recenti prima; media per
+  // quadrimestre e di tutte le attività.
+  function attivita(classe, a) {
+    var l = App.Attivita.tutte(classe);
+    if (!l.length) return el('p', { class: 'piccolo', text: 'La classe non ha ancora attività: si creano in ⛹️ Attività.' });
+    function votoDi(att) { var v = (att.voti || {})[a.id]; return v && v.voto !== null && v.voto !== undefined ? v.voto : null; }
+    function media(lista) {
+      var v = lista.map(votoDi).filter(function (x) { return x !== null; });
+      return v.length ? Math.round(v.reduce(function (s, x) { return s + x; }, 0) / v.length * 100) / 100 : null;
+    }
+    var quad = App.Osservazioni.quadrimestri(App.Calendario.annoAttivo());
+    var medie = quad.map(function (q) {
+      var m = media(l.filter(function (x) { return x.data >= q.primo && x.data <= q.ultimo; }));
+      return m === null ? null : el('span', { class: 'att-media' }, ' · ' + q.nome + ': ', etichettaVoto(m));
+    }).filter(Boolean);
+    var tot = media(l), n = l.filter(function (x) { return votoDi(x) !== null; }).length;
+    return el('div', { class: 'att-alunno' },
+      el('p', { class: 'att-medie' }, n + ' / ' + l.length + ' attività valutate', tot === null ? null : el('span', { class: 'att-media' }, ' · media ', etichettaVoto(tot)), medie),
+      el('div', { class: 'tabella-zona' }, el('table', { class: 'tabella tabella-att-alunno' },
+        el('thead', {}, el('tr', {}, el('th', { text: 'Data' }), el('th', { text: 'Attività' }), el('th', { text: 'Voto' }))),
+        el('tbody', {}, l.map(function (att) {
+          var v = (att.voti || {})[a.id] || {}, voto = votoDi(att);
+          return el('tr', { class: 'riga-att-alunno' },
+            el('td', { class: 'piccolo', text: App.U.dataIT(att.data) }),
+            el('td', {}, el('b', { text: att.titolo }), App.UI.TagAttivita.etichette(att), v.nota ? el('span', { class: 'piccolo att-nota', text: '🗒️ ' + v.nota }) : null),
+            el('td', { class: 'cella num-cella' }, voto === null ? el('span', { class: 'piccolo', text: '–' }) : etichettaVoto(voto)));
+        })))));
+  }
+
   App.UI.SchedaAlunno = {
     apri: function (classe, a) {
       var prove = proveSvolte(classe, a);
@@ -61,6 +92,8 @@
         zona.appendChild(App.UI.OsservazioniAlunno.disegna(classe, a, disegna));
         zona.appendChild(el('h4', { text: '🎯 Risultati e voti dei test' }));
         zona.appendChild(tabellaVoti(classe, a, prove));
+        zona.appendChild(el('h4', { text: '⛹️ Attività e voti' }));
+        zona.appendChild(attivita(classe, a));
         zona.appendChild(el('h4', { text: '🕸️ Profilo per capacità' }));
         if (prove.length > 1) {
           zona.appendChild(el('div', { class: 'segmenti', role: 'tablist', 'aria-label': 'Prova del grafico' }, prove.map(function (p) {

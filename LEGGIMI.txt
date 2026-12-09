@@ -1,4 +1,4 @@
-REGISTRO S.MOT (Registro Scienze Motorie) — v7.31
+REGISTRO S.MOT (Registro Scienze Motorie) — v7.32
 ================================================
 
 PUBBLICAZIONE SU GITHUB PAGES (una volta sola, dal computer)
@@ -51,7 +51,8 @@ COSA FA — il menu (in alto sul computer, in basso sul telefono)
   Tocca il nome di un alunno: 👤 scheda con le osservazioni (conto 👍/👎 per quadrimestre,
   aggiungi o elimina), le spunte 🏐 torneo scolastico e 🏅 giochi della
   gioventù (promemoria: le icone compaiono accanto al nome, i voti non cambiano), con risultati e voti di ogni test nelle prove svolte,
-  media voti per prova e 🕸️ grafico a ragnatela per capacità (forza, velocità, resistenza,
+  media voti per prova, ⛹️ attività della classe con voto e nota dell'alunno (media di tutte e per
+  quadrimestre) e 🕸️ grafico a ragnatela per capacità (forza, velocità, resistenza,
   coordinazione, flessibilità) della prova scelta; "✏️ Correggi" per nome, ♂/♀ o toglierlo.
   📥 Carica alunni: da Excel (.xlsx), Word (.docx), PDF, .csv o .txt, oppure incollali. Prima
   di aggiungerli vedi l'elenco: togli quelli in più e correggi quelli scritti male. Se il file
