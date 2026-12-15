@@ -7,7 +7,7 @@
  */
 'use strict';
 
-var VERSIONE = 'registro-sm-v7.33';
+var VERSIONE = 'registro-sm-v7.34';
 
 var FILE = [
   './',
@@ -101,6 +101,7 @@ var FILE = [
   'js/ui/finestra-attivita.js',
   'js/ui/finestra-archivio-attivita.js',
   'js/ui/finestra-osservazioni.js',
+  'js/ui/riepilogo-osservazioni.js',
   'js/ui/osservazioni-alunno.js',
   'js/ui/pagina-attivita.js',
   'js/ui/pagina-segnapunti.js',

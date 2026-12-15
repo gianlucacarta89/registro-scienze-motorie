@@ -4,6 +4,7 @@
  *          le osservazioni già scritte quel giorno. "✔ Salva" le aggiunge tutte insieme.
  * Dipende da: App.U, App.Config (osservazioni, sessi), App.Osservazioni, App.Stato, App.Avvisi,
  *             App.Finestra, App.UI.disegnaContenuto
+ *             App.UI.RiepilogoOsservazioni (pulsante 📋 Riepilogo osservazioni)
  * Usato da: ui/pagina-classi.js, ui/pagina-attivita.js
  */
 (function (App) {
@@ -72,7 +73,8 @@
         corpo: el('div', { class: 'finestra-appello' },
           el('label', { class: 'campo' }, el('span', { text: 'Giorno della lezione' }), data),
           el('p', { class: 'piccolo', text: '👍 si è distinto in positivo · 👎 in negativo. La nota è facoltativa. Le trovi poi nella scheda di ogni alunno (🏫 Classi → nome), contate per quadrimestre.' }),
-          lista, conto),
+          lista, conto,
+          el('button', { type: 'button', class: 'btn btn-info piccolo-btn', text: '📋 Riepilogo osservazioni', onclick: function () { App.UI.RiepilogoOsservazioni.apri(classe); } })),
         pulsanti: [{ testo: 'Annulla', tipo: 'neutro' }, { testo: '✔ Salva', tipo: 'ok', azione: salva }]
       });
     }

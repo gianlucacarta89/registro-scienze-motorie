@@ -342,3 +342,11 @@ textarea { resize: vertical; }
 .oss-riga.oss-neg { border-left: 4px solid var(--pericolo); padding-left: 6px; }
 .oss-data { font-size: .85rem; white-space: nowrap; }
 .oss-testo { overflow-wrap: anywhere; }
+
+/* 📋 Riepilogo osservazioni (v7.34) */
+.oss-filtri { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.oss-totale { font-weight: 600; margin: 4px 0 8px; }
+.oss-giorno { margin-bottom: 12px; }
+.oss-giorno h4 { margin: 8px 0 4px; text-transform: capitalize; }
+.oss-giorno h4 .piccolo { text-transform: none; font-weight: 400; }
+.oss-riga.oss-riga-riep { grid-template-columns: auto minmax(0, 1fr); }

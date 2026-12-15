@@ -3,9 +3,10 @@
  *          caricano i nomi da file, si gestiscono gli alunni (aggiungi, ♂/♀, togli più insieme),
  *          toccando il nome di un alunno si apre la sua 👤 scheda (voti, ragnatela, ✏️ Correggi),
  *          si rinomina o si cancella la classe;
- *          📏 Tabelle dei voti della classe (dal libro, per fascia).
+ *          📏 Tabelle dei voti della classe (dal libro, per fascia); 🗒️ Osservazioni e 📋 Riepilogo osservazioni.
  * Dipende da: App.U, App.Config (limiti, sessi), App.Classi, App.Stato, App.Avvisi,
- *             App.UI.FinestraImporta, App.UI.FinestraAlunni, App.UI.SchedaAlunno, App.UI.cercaAlunno, App.UI.FinestraOsservazioni, App.Libri, App.UI (vai, titoloPagina, vuoto)
+ *             App.UI.FinestraImporta, App.UI.FinestraAlunni, App.UI.SchedaAlunno, App.UI.cercaAlunno, App.UI.FinestraOsservazioni,
+ *             App.UI.RiepilogoOsservazioni, App.Libri, App.UI (vai, titoloPagina, vuoto)
  * Usato da: ui/pagina.js
  */
 (function (App) {
@@ -71,6 +72,7 @@
       el('div', { class: 'riga-btn sinistra' },
         el('button', { type: 'button', class: 'btn btn-ok piccolo-btn', text: '📥 Carica alunni', onclick: function () { App.UI.FinestraImporta.apri(c); } }),
         c.alunni.length ? el('button', { type: 'button', class: 'btn btn-ok piccolo-btn', text: '🗒️ Osservazioni', title: '👍/👎 della lezione per tutta la classe', onclick: function () { App.UI.FinestraOsservazioni.apri(c); } }) : null,
+        c.alunni.length ? el('button', { type: 'button', class: 'btn btn-info piccolo-btn', text: '📋 Riepilogo osservazioni', title: '👍/👎 della classe giorno per giorno, con le note', onclick: function () { App.UI.RiepilogoOsservazioni.apri(c); } }) : null,
         el('button', { type: 'button', class: 'btn btn-neutro piccolo-btn', text: '👥 Gestisci alunni', onclick: function () { App.UI.FinestraAlunni.apri(c); } }),
         el('button', { type: 'button', class: 'btn btn-info piccolo-btn', text: '📏 Tabelle dei voti', onclick: function () { App.UI.FinestraVotiClasse.apri(c); } }),
         el('button', { type: 'button', class: 'btn btn-pericolo piccolo-btn', text: '🗑️ Cancella classe', onclick: function () { elimina(c); } })),
