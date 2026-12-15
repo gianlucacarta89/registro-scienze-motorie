@@ -1,4 +1,4 @@
-REGISTRO S.MOT (Registro Scienze Motorie) — v7.34
+REGISTRO S.MOT (Registro Scienze Motorie) — v7.35
 ================================================
 
 PUBBLICAZIONE SU GITHUB PAGES (una volta sola, dal computer)
@@ -49,7 +49,7 @@ COSA FA — il menu (in alto sul computer, in basso sul telefono)
 - 🏫 Classi: crea le classi (es. 1G, 5N) e vedi gli alunni di ognuna.
   "🗒️ Osservazioni": 👍/👎 della lezione per tutta la classe in una volta (anche da ⛹️ Attività).
   "📋 Riepilogo osservazioni": tutte le 👍/👎 della classe giorno per giorno, con alunno e nota;
-  filtri per anno o quadrimestre e per tipo (anche dalla finestra 🗒️ Osservazioni).
+  filtri per anno o quadrimestre e per tipo (anche da ⛹️ Attività e dalla finestra 🗒️ Osservazioni).
   Tocca il nome di un alunno: 👤 scheda con le osservazioni (conto 👍/👎 per quadrimestre,
   aggiungi o elimina), le spunte 🏐 torneo scolastico e 🏅 giochi della
   gioventù (promemoria: le icone compaiono accanto al nome, i voti non cambiano), con risultati e voti di ogni test nelle prove svolte,

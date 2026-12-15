@@ -7,7 +7,7 @@
  */
 'use strict';
 
-var VERSIONE = 'registro-sm-v7.34';
+var VERSIONE = 'registro-sm-v7.35';
 
 var FILE = [
   './',
