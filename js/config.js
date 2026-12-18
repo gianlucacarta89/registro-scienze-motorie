@@ -9,7 +9,7 @@
 
   App.Config = {
     nome: 'Registro S.Mot',          // nome mostrato (l'archivio dei dati qui sotto NON va cambiato)
-    versione: '7.35',
+    versione: '7.36',
 
     // Menu principale: una pagina per voce (ui/pagina.js). "corto" = etichetta sul telefono
     menu: [
@@ -160,7 +160,9 @@
       { id: 'attrezzatura', icona: '👟', sigla: 'A', nome: 'Mancata attrezzatura' },
       // notaObbligatoria = il motivo si scrive nella nota
       { id: 'generica', icona: '📝', sigla: 'G', nome: 'Giustificazione generica', notaObbligatoria: true },
-      { id: 'assenza', icona: '🚫', sigla: 'AS', nome: 'Assenza' }
+      { id: 'assenza', icona: '🚫', sigla: 'AS', nome: 'Assenza' },
+      // v7.36: presente a scuola ma fuori dalla lezione (es. altra attività, uscita didattica)
+      { id: 'fuori', icona: '🚪', sigla: 'F', nome: 'Presente fuori classe' }
     ],
     // Spunta "con certificato medico" (nei PDF: sigla + "M", es. "5 SM")
     certificato: { icona: '📄', sigla: 'M', nome: 'Con certificato medico' },
